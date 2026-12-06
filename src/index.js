@@ -277,7 +277,7 @@ if (window.location.pathname.replace(/\/+$/, '') === '/work') {
   });
 }
 
-if (window.location.pathname.replace(/\/+$/, '') === '') {
+function showPromotionsDialog() {
   const welcome = document.querySelector('.bp-welcome');
   const navigation = performance.getEntriesByType('navigation')[0];
   const fromSite = document.referrer &&
@@ -290,7 +290,10 @@ if (window.location.pathname.replace(/\/+$/, '') === '') {
     welcome.querySelector('a').addEventListener('click', () => welcome.close());
     window.addEventListener('pagehide', () => welcome.close());
   }
+}
 
+if (window.location.pathname.replace(/\/+$/, '') === '') {
+  // showPromotionsDialog();
   renderHomeCarousel();
 }
 
