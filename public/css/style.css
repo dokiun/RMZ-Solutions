@@ -727,3 +727,27 @@ footer span {
   footer { padding: 1.25rem 1rem; }
   footer span { width: 100%; }
 }
+
+.bp-campaign-banner {
+  display: block;
+  padding: 8px 1rem;
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.bp-campaign-banner:hover,
+.bp-campaign-banner:focus-visible {
+  text-decoration: underline;
+}
+
+.bp-service-link {
+  color: var(--red);
+}
+
+#quote {
+  scroll-margin-top: 5rem;
+}

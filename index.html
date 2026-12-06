@@ -42,9 +42,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css?v=20260918-4">
+  <link rel="stylesheet" href="/css/style.css?v=20261206-1">
 </head>
 <body>
+
+  <!-- PROMO BANNER -->
+  <a href="/backup-power/" class="bp-campaign-banner">&#9889; Winter backup power: generator inlets, transfer switches &amp; solar + battery &mdash; get a quote &rarr;</a>
 
   <!-- NAV -->
   <nav>
@@ -52,6 +55,7 @@
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="/work">Our work</a></li>
+      <li><a href="/backup-power/">Backup power</a></li>
     </ul>
     <a href="#contact" class="btn-nav">Get a quote</a>
   </nav>
@@ -78,7 +82,7 @@
       </div>
       <div class="service-card">
         <h3>Residential electrical</h3>
-        <p>New construction, remodels, service upgrades, and EV chargers — permitted and NEC-compliant.</p>
+        <p>New construction, remodels, service upgrades, EV chargers, and <a href="/backup-power/" class="bp-service-link">generator &amp; backup power</a> — permitted and NEC-compliant.</p>
         <span class="tag">New construction · Remodels</span>
       </div>
       <div class="service-card">
@@ -129,23 +133,23 @@
       <div class="estimate-fields">
         <div class="estimate-field">
           <label for="estimate-name">Name</label>
-          <input id="estimate-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          <input id="estimate-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required>
         </div>
         <div class="estimate-field">
           <label for="estimate-email">Email</label>
-          <input id="estimate-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          <input id="estimate-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required>
         </div>
         <div class="estimate-field">
           <label for="estimate-phone">Phone</label>
-          <input id="estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+          <input id="estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder=" " required>
         </div>
         <div class="estimate-field">
           <label for="estimate-city">City</label>
-          <input id="estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+          <input id="estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder=" " required>
         </div>
         <div class="estimate-field estimate-field-wide">
           <label for="estimate-description">Describe the work</label>
-          <textarea id="estimate-description" name="description" rows="5" maxlength="2000" required></textarea>
+          <textarea id="estimate-description" name="description" rows="5" maxlength="2000" placeholder=" " required></textarea>
         </div>
       </div>
       <button class="btn-white estimate-submit" type="submit">Request a free estimate</button>

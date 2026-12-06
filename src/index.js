@@ -1,4 +1,3 @@
-import './promotions-dialog.css';
 import { galleryImages } from './gallery-images.js';
 
 const { commercial: commercialImages, residential: residentialImages, solar: solarImages } = galleryImages;
@@ -33,23 +32,23 @@ const estimateForm = `
     <div class="estimate-fields">
       <div class="estimate-field">
         <label for="work-estimate-name">Name</label>
-        <input id="work-estimate-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        <input id="work-estimate-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required>
       </div>
       <div class="estimate-field">
         <label for="work-estimate-email">Email</label>
-        <input id="work-estimate-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+        <input id="work-estimate-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required>
       </div>
       <div class="estimate-field">
         <label for="work-estimate-phone">Phone</label>
-        <input id="work-estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+        <input id="work-estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder=" " required>
       </div>
       <div class="estimate-field">
         <label for="work-estimate-city">City</label>
-        <input id="work-estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+        <input id="work-estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder=" " required>
       </div>
       <div class="estimate-field estimate-field-wide">
         <label for="work-estimate-description">Describe the work</label>
-        <textarea id="work-estimate-description" name="description" rows="5" maxlength="2000" required></textarea>
+        <textarea id="work-estimate-description" name="description" rows="5" maxlength="2000" placeholder=" " required></textarea>
       </div>
     </div>
     <button class="btn-white estimate-submit" type="submit">Request a free estimate</button>
@@ -98,7 +97,7 @@ const renderHomeCarousel = () => {
 const workPage = `
   <nav>
     <a href="/" class="logo"><img src="/images/logo.png" alt="RMZ Solutions Logo" /></a>
-    <ul class="nav-links"><li><a href="/#services">Services</a></li><li><a href="/work/">Our work</a></li></ul>
+    <ul class="nav-links"><li><a href="/#services">Services</a></li><li><a href="/work/">Our work</a></li><li><a href="/backup-power/">Backup power</a></li></ul>
     <a href="/#contact" class="btn-nav">Get a quote</a>
   </nav>
   <section class="section"><p class="section-label">Commercial Electrical</p><p class="work-description">Tenant improvements, warehouse lighting, panel upgrades, and full commercial builds for GCs and developers. Our team brings years of experience in high-voltage systems and complex electrical infrastructure.</p><div class="work-grid">${gallery('commercial', commercialImages)}</div></section>
@@ -130,23 +129,23 @@ const workPage = `
       <div class="estimate-fields">
         <div class="estimate-field">
           <label for="estimate-name">Name</label>
-          <input id="estimate-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          <input id="estimate-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required>
         </div>
         <div class="estimate-field">
           <label for="estimate-email">Email</label>
-          <input id="estimate-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          <input id="estimate-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required>
         </div>
         <div class="estimate-field">
           <label for="estimate-phone">Phone</label>
-          <input id="estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+          <input id="estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder=" " required>
         </div>
         <div class="estimate-field">
           <label for="estimate-city">City</label>
-          <input id="estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+          <input id="estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder=" " required>
         </div>
         <div class="estimate-field estimate-field-wide">
           <label for="estimate-description">Describe the work</label>
-          <textarea id="estimate-description" name="description" rows="5" maxlength="2000" required></textarea>
+          <textarea id="estimate-description" name="description" rows="5" maxlength="2000" placeholder=" " required></textarea>
         </div>
       </div>
       <button class="btn-white estimate-submit" type="submit">Request a free estimate</button>
@@ -285,32 +284,3 @@ document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
     }
   });
 });
-
-function showPromotionsDialog() {
-  const sessionKey = 'rmz-promotions-shown';
-  try {
-    if (sessionStorage.getItem(sessionKey)) return;
-    sessionStorage.setItem(sessionKey, '1');
-  } catch {
-    // Skip the dialog when the browser cannot remember it across pages.
-    return;
-  }
-
-  const dialog = document.createElement('dialog');
-  dialog.className = 'confirmation-block promotions-dialog';
-  dialog.setAttribute('aria-labelledby', 'promotions-dialog-title');
-  dialog.innerHTML = `
-    <form method="dialog">
-      <button class="promotions-close" aria-label="Close promotions" autofocus>&times;</button>
-    </form>
-    <img src="/images/logo.png" alt="RMZ Solutions" class="confirmation-logo" />
-    <h1 id="promotions-dialog-title">Visit Our Promotions Page</h1>
-    <a class="btn-primary confirmation-button" href="/promotions/">View Promotions</a>
-  `;
-  dialog.addEventListener('close', () => dialog.remove(), { once: true });
-  dialog.querySelector('a').addEventListener('click', () => dialog.close());
-  document.body.append(dialog);
-  dialog.showModal();
-}
-
-showPromotionsDialog();
