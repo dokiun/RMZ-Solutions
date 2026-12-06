@@ -1,3 +1,4 @@
+import './promotions-dialog.css';
 import { galleryImages } from './gallery-images.js';
 
 const { commercial: commercialImages, residential: residentialImages, solar: solarImages } = galleryImages;
@@ -284,3 +285,32 @@ document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
     }
   });
 });
+
+function showPromotionsDialog() {
+  const sessionKey = 'rmz-promotions-shown';
+  try {
+    if (sessionStorage.getItem(sessionKey)) return;
+    sessionStorage.setItem(sessionKey, '1');
+  } catch {
+    // Skip the dialog when the browser cannot remember it across pages.
+    return;
+  }
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'confirmation-block promotions-dialog';
+  dialog.setAttribute('aria-labelledby', 'promotions-dialog-title');
+  dialog.innerHTML = `
+    <form method="dialog">
+      <button class="promotions-close" aria-label="Close promotions" autofocus>&times;</button>
+    </form>
+    <img src="/images/logo.png" alt="RMZ Solutions" class="confirmation-logo" />
+    <h1 id="promotions-dialog-title">Visit Our Promotions Page</h1>
+    <a class="btn-primary confirmation-button" href="/promotions/">View Promotions</a>
+  `;
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  dialog.querySelector('a').addEventListener('click', () => dialog.close());
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+showPromotionsDialog();

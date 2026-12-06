@@ -1,0 +1,30 @@
+dialog.promotions-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 2rem), 560px);
+  max-height: calc(100% - 2rem);
+  border-top: 9px solid var(--red);
+}
+
+.promotions-dialog::backdrop {
+  background: rgb(17 17 16 / 60%);
+}
+
+.promotions-dialog .confirmation-logo {
+  margin-bottom: 1.5rem;
+}
+
+.promotions-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--black);
+  font-size: 26px;
+  cursor: pointer;
+}
