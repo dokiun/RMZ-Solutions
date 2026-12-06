@@ -124,7 +124,7 @@ const workPage = `
         rmzsolutionsllc@gmail.com
       </a>
     </div>
-    <form class="estimate-form" action="https://formsubmit.co/65f3be1179c5c2ff30f414fb11de2623" method="POST">
+    <form class="estimate-form" action="https://formsubmit.co/rmzsolutionsllc@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New estimate request from RMZ Solutions website">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://rmzsolutionsutah.com/thanks.html">
