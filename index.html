@@ -42,20 +42,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css?v=20261206-1">
+  <link rel="stylesheet" href="/css/style.css?v=20261206-2">
 </head>
 <body>
 
-  <!-- PROMO BANNER -->
   <a href="/backup-power/" class="bp-campaign-banner">&#9889; Winter backup power: generator inlets, transfer switches &amp; solar + battery &mdash; get a quote &rarr;</a>
 
-  <!-- NAV -->
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="/" class="logo"><img src="/images/logo.png" alt="RMZ Solutions Logo" /></a>
     <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="/work">Our work</a></li>
-      <li><a href="/backup-power/">Backup power</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/work/">Our work</a></li>
+      <li><a href="/backup-power/">Backup Power</a></li>
     </ul>
     <a href="#contact" class="btn-nav">Get a quote</a>
   </nav>
@@ -162,6 +160,15 @@
     <span class="footer-license">DOPL #14299094-5501 · E200 &amp; B100</span>
     <span>Licensed &amp; Insured</span>
   </footer>
+
+  <dialog class="confirmation-block bp-welcome" aria-labelledby="bp-welcome-title">
+    <form method="dialog">
+      <button class="bp-welcome-close" aria-label="Close backup power promotion" autofocus>&times;</button>
+    </form>
+    <img src="/images/logo.png" alt="RMZ Solutions" class="confirmation-logo" />
+    <h2 id="bp-welcome-title">Explore Backup Power &amp; Solar</h2>
+    <a class="btn-primary confirmation-button" href="/backup-power/">View Backup Power Options</a>
+  </dialog>
 
   <script type="module" src="/src/index.js"></script>
 

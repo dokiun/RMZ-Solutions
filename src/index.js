@@ -95,9 +95,15 @@ const renderHomeCarousel = () => {
 };
 
 const workPage = `
-  <nav>
+  <a href="/backup-power/" class="bp-campaign-banner">&#9889; Winter backup power: generator inlets, transfer switches &amp; solar + battery &mdash; get a quote &rarr;</a>
+
+  <nav aria-label="Main navigation">
     <a href="/" class="logo"><img src="/images/logo.png" alt="RMZ Solutions Logo" /></a>
-    <ul class="nav-links"><li><a href="/#services">Services</a></li><li><a href="/work/">Our work</a></li><li><a href="/backup-power/">Backup power</a></li></ul>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a aria-current="page" href="/work/">Our work</a></li>
+      <li><a href="/backup-power/">Backup Power</a></li>
+    </ul>
     <a href="/#contact" class="btn-nav">Get a quote</a>
   </nav>
   <section class="section"><p class="section-label">Commercial Electrical</p><p class="work-description">Tenant improvements, warehouse lighting, panel upgrades, and full commercial builds for GCs and developers. Our team brings years of experience in high-voltage systems and complex electrical infrastructure.</p><div class="work-grid">${gallery('commercial', commercialImages)}</div></section>
@@ -272,6 +278,19 @@ if (window.location.pathname.replace(/\/+$/, '') === '/work') {
 }
 
 if (window.location.pathname.replace(/\/+$/, '') === '') {
+  const welcome = document.querySelector('.bp-welcome');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const fromSite = document.referrer &&
+    new URL(document.referrer).origin === window.location.origin;
+  const shouldShow = navigation?.type === 'reload' ||
+    (!fromSite && navigation?.type !== 'back_forward');
+
+  if (welcome && shouldShow && !window.location.hash) {
+    welcome.showModal();
+    welcome.querySelector('a').addEventListener('click', () => welcome.close());
+    window.addEventListener('pagehide', () => welcome.close());
+  }
+
   renderHomeCarousel();
 }
 
