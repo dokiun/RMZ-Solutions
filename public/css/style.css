@@ -812,3 +812,8 @@ dialog.bp-welcome {
   font-size: 26px;
   cursor: pointer;
 }
+
+/* Homepage contact: text/call/email instead of a form */
+.home-cta-row { display: flex; justify-content: center; margin: 1.5rem 0; }
+.home-cta-main { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; padding: 14px 28px; }
+.home-cta-main svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
