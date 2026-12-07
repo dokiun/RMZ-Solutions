@@ -24,6 +24,11 @@
     .bp-step b { display: block; color: var(--red); font-size: 13px; margin-bottom: 4px; }
     .bp-step p { font-size: 14px; color: var(--gray-800); }
     .bp-card-img { display: block; width: calc(100% + 3rem); max-width: none; height: 180px; object-fit: cover; margin: -1.5rem -1.5rem 1rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .bp-send-list { max-width: 520px; margin: 1rem auto 1.5rem; text-align: left; font-size: 15px; line-height: 1.6; padding-left: 1.25rem; color: #d1d0cc; list-style: disc; }
+    .bp-send-list li { color: #d1d0cc; }
+    .bp-cta-row { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+    .bp-cta-main { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; padding: 14px 28px; }
+    .bp-cta-main svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
     .bp-note { max-width: 760px; margin: 1.5rem auto 0; font-size: 14px; color: var(--gray-500); text-align: center; }
     .bp-faq { max-width: 760px; margin: 0 auto; }
     .bp-faq details { border-bottom: 1px solid var(--gray-200); padding: 1rem 0; }
@@ -95,7 +100,7 @@
   <section class="section" id="how">
     <h2 class="section-label">How it works</h2>
     <div class="bp-steps">
-      <div class="bp-step"><b>1. Send a photo</b><p>Fill out the form below with a photo of your electrical panel and your generator details.</p></div>
+      <div class="bp-step"><b>1. Send a photo</b><p>Text us a photo of your electrical panel and your generator details — no forms to fill out.</p></div>
       <div class="bp-step"><b>2. Get your quote</b><p>Generator inlets are quoted from your photo — no site visit. For transfer switches, standby, solar, and EV we schedule a quick visit to pick your circuits and check your panel.</p></div>
       <div class="bp-step"><b>3. We install</b><p>Licensed install, with the permit and city inspection handled for you where required.</p></div>
     </div>
@@ -125,80 +130,29 @@
 
   <div class="contact-block" id="quote">
     <h2>Get your backup power quote</h2>
-    <p>Send us a photo of your panel and we'll reply within one business day.<br>Prefer to text? Send the photo to <span style="white-space:nowrap">385-497-0937</span> — same quick quote.<br>Serving Utah County, Salt Lake County, and surrounding areas.</p>
-    <div class="contact-info">
-      <a href="sms:+13854970937" class="contact-item">
-        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <p>No forms. Just text us a photo of your electrical panel and we'll reply within one business day.<br>Serving Utah County, Salt Lake County, and surrounding areas.</p>
+    <ul class="bp-send-list">
+      <li>A clear photo of your panel (door open)</li>
+      <li>Your city</li>
+      <li>What you're interested in: generator inlet, transfer switch, solar + battery, or EV charger</li>
+      <li>Your generator brand, watts and plug, if you have one</li>
+    </ul>
+    <div class="bp-cta-row">
+      <a href="sms:+13854970937?&body=Hi%20RMZ%20%28web%29%2C%20I%27d%20like%20a%20backup%20power%20quote.%0AName%3A%20%0ACity%3A%20%0AInterested%20in%3A%20generator%20inlet%20/%20transfer%20switch%20/%20solar%20%2B%20battery%20/%20EV%20charger%0AGenerator%20%28brand%2C%20watts%2C%20plug%29%3A%20%0A%28Photo%20of%20my%20electrical%20panel%20attached%29" class="btn-white bp-cta-main">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Text us a photo
       </a>
+    </div>
+    <div class="contact-info">
       <a href="tel:+13854970937" class="contact-item">
         <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.55 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +1 385-497-0937
+        Call or text +1 385-497-0937
       </a>
-      <a href="mailto:rmzsolutionsllc@gmail.com" class="contact-item">
+      <a href="mailto:rmzsolutionsllc@gmail.com?subject=Backup%20power%20quote%20%28web%29&body=Hi%20RMZ%2C%20I%27d%20like%20a%20backup%20power%20quote.%0AName%3A%20%0ACity%3A%20%0AInterested%20in%3A%20generator%20inlet%20/%20transfer%20switch%20/%20solar%20%2B%20battery%20/%20EV%20charger%0AGenerator%20%28brand%2C%20watts%2C%20plug%29%3A%20%0A%28Photo%20of%20my%20electrical%20panel%20attached%29" class="contact-item">
         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        rmzsolutionsllc@gmail.com
+        Email us: rmzsolutionsllc@gmail.com
       </a>
     </div>
-    <form class="estimate-form" action="https://formsubmit.co/rmzsolutionsllc@gmail.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="New BACKUP POWER quote request (rmzsolutionsutah.com/backup-power)">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://rmzsolutionsutah.com/thanks.html">
-      <input type="hidden" name="source" value="backup-power page">
-      <div class="estimate-honeypot" aria-hidden="true">
-        <label for="bp-website">Leave this field empty</label>
-        <input id="bp-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="estimate-fields">
-        <div class="estimate-field">
-          <label for="bp-name">Name</label>
-          <input id="bp-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="bp-phone">Phone</label>
-          <input id="bp-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="bp-email">Email</label>
-          <input id="bp-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="bp-city">City</label>
-          <input id="bp-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="bp-service">What are you interested in?</label>
-          <select id="bp-service" name="service" required>
-            <option value="">Choose one</option>
-            <option>Generator inlet + interlock</option>
-            <option>Transfer switch (essential circuits)</option>
-            <option>Standby / whole-home generator</option>
-            <option>Solar + battery backup</option>
-            <option>Add battery to existing solar</option>
-            <option>EV charger (Level 2)</option>
-            <option>Not sure — help me choose</option>
-          </select>
-        </div>
-        <div class="estimate-field">
-          <label for="bp-generator">Generator brand, watts and plug (if you have one)</label>
-          <input id="bp-generator" name="generator" type="text" maxlength="160" placeholder="Champion 9000W, L14-30 plug">
-        </div>
-        <div class="estimate-field">
-          <label for="bp-panel">Panel brand and amps (if you know)</label>
-          <input id="bp-panel" name="panel" type="text" maxlength="120" placeholder="Square D, 200A">
-        </div>
-        <div class="estimate-field">
-          <label for="bp-photo">Photo of your electrical panel</label>
-          <input id="bp-photo" name="attachment" type="file" accept="image/*" aria-describedby="bp-photo-hint">
-          <span class="bp-hint" id="bp-photo-hint">Open the panel door and take one clear photo. Optional, but it speeds up your quote. Maximum file size: 10 MB.</span>
-        </div>
-        <div class="estimate-field estimate-field-wide">
-          <label for="bp-description">Anything else we should know?</label>
-          <textarea id="bp-description" name="description" rows="4" maxlength="2000" placeholder="Where would the generator sit? Distance to the panel? Do you have solar or an EV?"></textarea>
-        </div>
-      </div>
-      <button class="btn-white estimate-submit" type="submit">Get my free quote</button>
-    </form>
   </div>
 
   </main>
