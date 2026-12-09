@@ -24,40 +24,105 @@ const renderHomeCarousel = () => {
   const carousel = document.querySelector('#home-carousel');
   if (!carousel) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const viewport = carousel.querySelector('.home-photo-marquee');
   const track = carousel.querySelector('[data-photo-track]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = window.matchMedia('(hover: hover)');
   const sequence = shuffle(homeCarouselImages);
-  const cards = sequence.map(([category, file, alt]) => `
-    <a class="home-photo-card" href="/work/" aria-label="View ${alt.toLowerCase()} in the full gallery">
-      <img src="/images/${category}/${file}" alt="${alt}">
+  const copies = Array.from({ length: 5 }, (_, index) => sequence.map(([category, file, alt]) => `
+    <a class="home-photo-card" href="/work/" ${index === 2
+      ? `aria-label="View ${alt.toLowerCase()} in the full gallery"`
+      : 'aria-hidden="true" tabindex="-1"'}>
+      <img src="/images/${category}/${file}" alt="${alt}" draggable="false">
     </a>
-  `).join('');
-  track.innerHTML = `${cards}${cards}`;
+  `).join(''));
+  track.innerHTML = copies.join('');
 
-  const imageReady = (image) => image.complete
-    ? Promise.resolve()
-    : new Promise((resolve) => {
-      image.addEventListener('load', resolve, { once: true });
-      image.addEventListener('error', resolve, { once: true });
-    });
+  let loopWidth = 0;
+  let drag;
+  let suppressClick = false;
+  let lastFrame = 0;
+  let remainder = 0;
+  let lastInteraction = 0;
 
-  const updateMotion = () => {
-    track.classList.toggle('is-static', reducedMotion.matches);
+  const reposition = () => {
+    const distance = track.children[sequence.length].offsetLeft;
+    if (!distance || distance === loopWidth) return;
+    const progress = loopWidth ? (viewport.scrollLeft % loopWidth) / loopWidth : 0;
+    loopWidth = distance;
+    viewport.scrollLeft = (2 + progress) * loopWidth;
   };
-  const updateLoopDistance = () => {
-    const secondSequenceStart = track.children[sequence.length];
-    if (secondSequenceStart) {
-      track.style.setProperty('--home-loop-distance', `${secondSequenceStart.offsetLeft}px`);
-    }
+  const wrap = () => {
+    const position = viewport.scrollLeft;
+    if (!loopWidth || (position >= loopWidth && position < 4 * loopWidth)) return;
+    viewport.scrollLeft = 2 * loopWidth + position % loopWidth;
   };
-  updateMotion();
-  updateLoopDistance();
-  reducedMotion.addEventListener('change', updateMotion);
-  Promise.all([...track.querySelectorAll('img')].map(imageReady)).then(() => {
-    updateLoopDistance();
-    track.classList.add('is-ready');
+  reposition();
+  new ResizeObserver(reposition).observe(track);
+  viewport.addEventListener('scroll', wrap, { passive: true });
+
+  viewport.addEventListener('pointerdown', (event) => {
+    lastInteraction = performance.now();
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { id: event.pointerId, startX: event.clientX, lastX: event.clientX, moved: false };
   });
-  window.addEventListener('resize', updateLoopDistance);
+  viewport.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    if (!drag.moved) {
+      if (Math.abs(event.clientX - drag.startX) < 6) return;
+      drag.moved = true;
+      viewport.setPointerCapture(event.pointerId);
+      if (viewport.contains(document.activeElement)) document.activeElement.blur();
+      viewport.classList.add('is-dragging');
+    }
+    viewport.scrollLeft += drag.lastX - event.clientX;
+    drag.lastX = event.clientX;
+    wrap();
+  });
+  const endDrag = (event) => {
+    if (drag?.id !== event.pointerId) return;
+    lastInteraction = performance.now();
+    suppressClick = drag.moved;
+    drag = undefined;
+    viewport.classList.remove('is-dragging');
+  };
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('lostpointercapture', endDrag);
+  viewport.addEventListener('pointerleave', (event) => {
+    if (drag && !drag.moved) endDrag(event);
+  });
+  viewport.addEventListener('click', (event) => {
+    if (suppressClick && event.detail > 0) event.preventDefault();
+    suppressClick = false;
+  }, true);
+  viewport.addEventListener('wheel', () => {
+    lastInteraction = performance.now();
+  }, { passive: true });
+  viewport.addEventListener('touchend', () => {
+    lastInteraction = performance.now();
+  }, { passive: true });
+  viewport.addEventListener('touchmove', () => {
+    lastInteraction = performance.now();
+  }, { passive: true });
+
+  const advance = (time) => {
+    const elapsed = Math.min(time - (lastFrame || time), 50);
+    lastFrame = time;
+    if (!reducedMotion.matches && !drag && time - lastInteraction > 2000 &&
+        !viewport.matches(':focus-within') &&
+        !(canHover.matches && viewport.matches(':hover'))) {
+      remainder += elapsed * loopWidth / (window.innerWidth <= 600 ? 78000 : 240000);
+      const pixels = Math.floor(remainder);
+      if (pixels) {
+        viewport.scrollLeft += pixels;
+        remainder -= pixels;
+      }
+    }
+    requestAnimationFrame(advance);
+  };
+  requestAnimationFrame(advance);
 };
 
 const workPage = `

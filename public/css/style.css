@@ -372,34 +372,30 @@ footer span {
 }
 
 .home-photo-marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   padding: 0.25rem 0;
 }
 
+.home-photo-marquee::-webkit-scrollbar {
+  display: none;
+}
+
 .home-photo-track {
+  position: relative;
   display: flex;
   width: max-content;
   gap: 12px;
-  animation: none;
-  will-change: transform;
 }
 
-.home-photo-track.is-ready:not(.is-static) {
-  animation: home-photo-scroll 240s linear infinite;
-}
-
-.home-photo-marquee:hover .home-photo-track,
-.home-photo-track:focus-within {
-  animation-play-state: paused;
-}
-
-@keyframes home-photo-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(var(--home-loop-distance, 0px) * -1)); }
-}
-
-.home-photo-track.is-static {
-  animation: none;
+@media (pointer: fine) {
+  .home-photo-card { cursor: grab; }
+  .home-photo-marquee.is-dragging,
+  .home-photo-marquee.is-dragging .home-photo-card {
+    cursor: grabbing;
+    user-select: none;
+  }
 }
 
 .home-photo-card {
@@ -426,8 +422,7 @@ footer span {
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-image,
-  .work-slot,
-  .home-photo-track {
+  .work-slot {
     animation: none;
   }
 }
@@ -713,23 +708,6 @@ footer {
   .home-carousel {
     margin-right: -1rem;
     margin-left: -1rem;
-  }
-  .home-photo-marquee {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    touch-action: pan-x;
-  }
-  .home-photo-marquee::-webkit-scrollbar { display: none; }
-  .home-photo-track {
-    animation-duration: 78s;
-  }
-  .home-photo-track.is-ready:not(.is-static) {
-    animation-duration: 78s;
-  }
-  .home-photo-marquee:hover .home-photo-track,
-  .home-photo-track:focus-within {
-    animation-play-state: running;
   }
   .contact-block { width: calc(100% - 2rem); margin: 0 1rem 2.5rem; padding: 2rem 1.25rem; }
   .contact-info { flex-direction: column; align-items: center; gap: 1rem; }
