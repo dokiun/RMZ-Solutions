@@ -20,40 +20,6 @@ const homeCarouselImages = [
 
 const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
 
-const estimateForm = `
-  <form class="estimate-form" action="https://formsubmit.co/rmzsolutionsllc@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="New estimate request from RMZ Solutions website">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://rmzsolutionsutah.com/thanks.html">
-    <div class="estimate-honeypot" aria-hidden="true">
-      <label for="work-website">Leave this field empty</label>
-      <input id="work-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
-    </div>
-    <div class="estimate-fields">
-      <div class="estimate-field">
-        <label for="work-estimate-name">Name</label>
-        <input id="work-estimate-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required>
-      </div>
-      <div class="estimate-field">
-        <label for="work-estimate-email">Email</label>
-        <input id="work-estimate-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required>
-      </div>
-      <div class="estimate-field">
-        <label for="work-estimate-phone">Phone</label>
-        <input id="work-estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder=" " required>
-      </div>
-      <div class="estimate-field">
-        <label for="work-estimate-city">City</label>
-        <input id="work-estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder=" " required>
-      </div>
-      <div class="estimate-field estimate-field-wide">
-        <label for="work-estimate-description">Describe the work</label>
-        <textarea id="work-estimate-description" name="description" rows="5" maxlength="2000" placeholder=" " required></textarea>
-      </div>
-    </div>
-    <button class="btn-white estimate-submit" type="submit">Request a free estimate</button>
-  </form>`;
-
 const renderHomeCarousel = () => {
   const carousel = document.querySelector('#home-carousel');
   if (!carousel) return;
@@ -95,76 +61,13 @@ const renderHomeCarousel = () => {
 };
 
 const workPage = `
-  <a href="/backup-power/" class="bp-campaign-banner">&#9889; Winter backup power: generator inlets, transfer switches &amp; solar + battery &mdash; get a quote &rarr;</a>
-
-  <nav aria-label="Main navigation">
-    <a href="/" class="logo"><img src="/images/logo.png" alt="RMZ Solutions Logo" /></a>
-    <ul class="nav-links">
-      <li><a href="/#services">Services</a></li>
-      <li><a aria-current="page" href="/work/">Our work</a></li>
-      <li><a href="/backup-power/">Backup Power</a></li>
-    </ul>
-    <a href="/#contact" class="btn-nav">Get a quote</a>
-  </nav>
   <section class="section"><p class="section-label">Commercial Electrical</p><p class="work-description">Tenant improvements, warehouse lighting, panel upgrades, and full commercial builds for GCs and developers. Our team brings years of experience in high-voltage systems and complex electrical infrastructure.</p><div class="work-grid">${gallery('commercial', commercialImages)}</div></section>
   <section class="section"><p class="section-label">Residential Electrical</p><p class="work-description">New construction, remodels, service upgrades, and EV chargers — all permitted and NEC-compliant. We specialize in bringing homes up to modern electrical standards with attention to safety and efficiency.</p><div class="work-grid">${gallery('residential', residentialImages)}</div></section>
   <section class="section"><p class="section-label">Renewable Energy</p><p class="work-description">Solar panel installations, battery storage systems, and grid-tie solutions. We help customers transition to clean energy with professionally installed systems designed for long-term performance and reliability.</p><div class="work-grid">${gallery('solar', solarImages)}</div></section>
-  <!-- Home Renovations temporarily hidden until project photos are added. -->
-  <!-- CONTACT -->
-  <div class="contact-block" id="contact">
-    <h2>Let's talk about your project</h2>
-    <p>We respond to all requests within one business day.<br>Serving Utah County, Salt Lake County, and surrounding areas.</p>
-    <div class="contact-info">
-      <a href="tel:+13854970937" class="contact-item">
-        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.55 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +1 385-497-0937
-      </a>
-      <a href="mailto:rmzsolutionsllc@gmail.com" class="contact-item">
-        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        rmzsolutionsllc@gmail.com
-      </a>
-    </div>
-    <form class="estimate-form" action="https://formsubmit.co/rmzsolutionsllc@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New estimate request from RMZ Solutions website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://rmzsolutionsutah.com/thanks.html">
-      <div class="estimate-honeypot" aria-hidden="true">
-        <label for="website">Leave this field empty</label>
-        <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="estimate-fields">
-        <div class="estimate-field">
-          <label for="estimate-name">Name</label>
-          <input id="estimate-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="estimate-email">Email</label>
-          <input id="estimate-email" name="email" type="email" autocomplete="email" maxlength="160" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="estimate-phone">Phone</label>
-          <input id="estimate-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder=" " required>
-        </div>
-        <div class="estimate-field">
-          <label for="estimate-city">City</label>
-          <input id="estimate-city" name="city" type="text" autocomplete="address-level2" maxlength="80" placeholder=" " required>
-        </div>
-        <div class="estimate-field estimate-field-wide">
-          <label for="estimate-description">Describe the work</label>
-          <textarea id="estimate-description" name="description" rows="5" maxlength="2000" placeholder=" " required></textarea>
-        </div>
-      </div>
-      <button class="btn-white estimate-submit" type="submit">Request a free estimate</button>
-    </form>
-  </div><footer>
-  <span>© 2026 RMZ Solutions LLC · Orem, UT</span>
-  <span class="footer-license">DOPL #14299094-5501 · E200 &amp; B100</span>
-  <span>Licensed &amp; Insured</span>
-</footer>
 `;
 
 if (window.location.pathname.replace(/\/+$/, '') === '/work') {
-  document.body.innerHTML = workPage;
+  document.querySelector('#work-gallery').innerHTML = workPage;
   document.title = 'Our Work - RMZ Solutions';
 
   const imageSets = { commercial: commercialImages, residential: residentialImages, solar: solarImages };
