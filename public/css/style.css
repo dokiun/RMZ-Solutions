@@ -84,8 +84,7 @@ nav {
 }
 
 .eyebrow,
-.section-label,
-footer span {
+.section-label {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -673,6 +672,11 @@ footer {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+footer span {
+  font-size: 13px;
+  color: var(--gray-500);
 }
 
 .footer-license {
