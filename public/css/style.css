@@ -83,12 +83,17 @@ nav {
   margin: 0 auto;
 }
 
-.eyebrow {
+.eyebrow,
+.section-label,
+footer span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--red);
+}
+
+.eyebrow {
   margin-bottom: 1.25rem;
 }
 
@@ -175,11 +180,6 @@ nav {
 }
 
 .section-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--gray-500);
   margin: 0 auto 2rem;
   max-width: 760px;
 }
@@ -678,11 +678,6 @@ footer {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-}
-
-footer span {
-  font-size: 13px;
-  color: var(--gray-500);
 }
 
 .footer-license {
